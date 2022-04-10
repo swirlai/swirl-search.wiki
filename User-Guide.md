@@ -50,7 +50,7 @@ This will load the providers in the file all at once.
 
 You can edit any SearchProvider by adding the id to the end of the /swirl/searchproviders URL. For example: http://127.0.0.1:8000/swirl/searchproviders/1/  
 
-![SWIRL Search Provider Instance - Google PSE Example](./images/pse/swirl_sp_instance.png)
+![SWIRL Search Provider Instance - Google PSE Example](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_sp_instance.png)
 
 From here, you can use the form to:
 
@@ -96,7 +96,7 @@ The following table explains the options available in query_mappings:
 
 ### Result Mappings
 
-SearchProvider.result_mappings determine how source results are mapped to the SWIRL result schema. They are similar to query_mappings, but there are some important differences. Most singificantly, you can use json paths to access arbitrary json schemas that you may get back from SearchProviders. 
+SearchProvider.result_mappings determine how source results are mapped to the SWIRL result schema. They are similar to query_mappings, but there are some important differences. Most significantly, you can use json paths to access arbitrary json schemas that you may get back from SearchProviders. 
 
 :star: The SWIRL Result schema can be seen in [swirl/models.py](../swirl/models.py) or the create_result_dictionary() function in [swirl/processors/utils.py](../swirl/processors/utils.py).
 
@@ -125,7 +125,7 @@ The following table explains the options available in result_mappings:
 
 ### Using the Payload
 
-The payload is a JSON list structure that can hold arbitrary data structures. This is only meaningful if you also specify NO_PAYLOAD. If you don't specify this keyword, you will get all searchprovider raw data mapped into this field.
+The payload is a JSON list structure that can hold arbitrary data structures. This is only meaningful if you also specify NO_PAYLOAD. If you don't specify this keyword, you will get all SearchProvider raw data mapped into this field.
 
 After you map the fields you want, the way you want them, then add the directive to the result_mappings so that you only get back what you want.
 
@@ -224,7 +224,7 @@ Once you have identified a Search definition:
 
 SWIRL will respond with the newly created Search Object, including the id for it:
 
-![SWIRL Search Created - Google PSE Example](./images/pse/swirl_search_created.png)
+![SWIRL Search Created - Google PSE Example](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_search_created.png)
 
 ### Important: note the id down. We'll use it in the next step to get results.
 
@@ -239,7 +239,7 @@ For example: http://127.0.0.1:8000/swirl/search?q=your-query-here
 
 After 5 or so seconds, SWIRL will redirect you to the fully mixed results page!!
 
-![SWIRL Unified Results - Google PSE Example](./images/pse/swirl_results_mixed_1.png)
+![SWIRL Unified Results - Google PSE Example](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_results_mixed_1.png)
 
 Note that are significant limitations to the OpenSearch interface:
 
@@ -259,7 +259,7 @@ Please [report this to suppport](#get-support) if it happens. We hope to resolve
 
 You can edit any Search by adding the id to the end of the /swirl/search URL. For example: http://127.0.0.1:8000/swirl/search/1/  
 
-![SWIRL Edit Search - Google PSE Example](./images/pse/swirl_search_edit_status_closeup.png)
+![SWIRL Edit Search - Google PSE Example](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_search_edit_status_closeup.png)
 
 From here, you can use the form to:
 
@@ -314,11 +314,11 @@ The exact time of expiration is determined by the [Celery Beat Configuration](#c
 
 A Result object is the clean, normalized result for a single Search, from a single SearchProvider. It includes metadata about the SearchProvider.
 
-![SWIRL Result Object - Google PSE Example](./images/pse/swirl_result_individual.png)
+![SWIRL Result Object - Google PSE Example](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_result_individual.png)
 
 If you want to review all the results from a Search, use a [Result Mixer](#result-mixer-modules) instead.
 
-They are created asynchronously during the federation process. They become available for retrival by search id as soon as a Search.status ends in _READY. HTTP/503 will occur if they are requested prior to this.
+They are created asynchronously during the federation process. They become available for retrieval by search id as soon as a Search.status ends in _READY. HTTP/503 will occur if they are requested prior to this.
 
 It is not typical for a user to create a Result object. SWIRL creates them as the result of federated search. 
 
@@ -346,8 +346,8 @@ To retrieve the default unified results for a Search, add ?search_id= and the id
 
 SWIRL will respond by having the result_mixer specified in the Search object present the unified results.
 
-![SWIRL Unified Results - Google PSE Examples](./images/pse/swirl_results_mixed_1.png)
-![SWIRL Unified Results - Google PSE Examples](./images/pse/swirl_results_mixed_2.png)
+![SWIRL Unified Results - Google PSE Examples](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_results_mixed_1.png)
+![SWIRL Unified Results - Google PSE Examples](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_results_mixed_2.png)
 
 ### Specifying a Different Mixer
 
@@ -364,8 +364,8 @@ The following table presents the current mixer options:
 
 :star: For example: http://127.0.0.1:8000/swirl/results?search_id=1&result_mixer=stack_2_mixer
 
-![SWIRL Unified Results - Stack Mixer - Google PSE Examples](./images/pse/swirl_results_mixer_change_1.png)
-![SWIRL Unified Results - Stack Mixer - Google PSE Examples](./images/pse/swirl_results_mixer_change_2.png)
+![SWIRL Unified Results - Stack Mixer - Google PSE Examples](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_results_mixer_change_1.png)
+![SWIRL Unified Results - Stack Mixer - Google PSE Examples](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_results_mixer_change_2.png)
 
 SWIRL will respond by having the specified mixer present the unified results.
 
@@ -397,5 +397,5 @@ Get more results by adding a page parameter. For example:
 
 :warning:  SWIRL 1.0 will only page through saved Results and won't request more pages from a provider.
 
-If you need more mixed results, increase the results_per_query value in your searchproviders. A setting of 20 or 50 or 100 
+If you need more mixed results, increase the results_per_query value in your SearchProviders. A setting of 20 or 50 or 100 
 will ensure that you have lots of results to page through with the mixer.
