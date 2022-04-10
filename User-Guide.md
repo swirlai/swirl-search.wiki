@@ -88,6 +88,7 @@ A warning, at least, will be reported if any key is not bound to a template.
 The following table explains the options available in query_mappings:
 
 | Mapping Format | Meaning | Example | 
+| -------------- | ------- | ------- |
 | template_key = value | This maps a value to key in the provider.query_template. |  "query_template": "{url}?cx={cx}&key={key}&q={query_string}",<br/> "query_mappings": "cx=google-pse-key" |
 | sort_by_date=provider-date-field | This identifies the date field for connectors where it may vary - like sqlite3 and elastic; if search.sort is set to 'date', it is automatically added to the query_to_provider | sort_by_date=date_published.keyword | 
 
