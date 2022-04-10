@@ -325,7 +325,16 @@ A Result object is the clean, normalized result for a single Search, from a sing
 
 Developers are free to operate on individual Results as needed for their application. However, the goal of SWIRL (and [federated search](#what-is-federated-search) in general) is to provide unified results from all sources. SWIRL uses Mixers to make this quick and easy!
 
-<br/>
+## Managing
+
+To delete a result Object - for example if you re-run a Search - add the id of the Result to the Result URL. For example: http://127.0.0.1:8000/swirl/results/1
+
+From here, you can use the form to:
+
+* DELETE it, forever
+* Edit the body of the request and PUT it back
+
+If you delete a Result set, it will not delete the associated Search.
 
 # Mixers
 
@@ -392,17 +401,3 @@ If you need more mixed results, increase the results_per_query value in your Sea
 will ensure that you have lots of results to page through with the mixer.
 
 They are created asynchronously during the federation process. They become available for retrieval by search id as soon as a Search.status ends in _READY. HTTP/503 will occur if they are requested prior to this.
-
-It is not typical for a user to create a Result object. SWIRL usually creates them as the result of federated search. 
-
-## Managing
-
-To delete a result Object - for example if you re-run a Search - add the id of the Result to the Result URL. For example: http://127.0.0.1:8000/swirl/results/1
-
-From here, you can use the form to:
-
-* DELETE it, forever
-* Edit the body of the request and PUT it back
-
-If you delete a Result set, it will not delete the associated Search.
-
