@@ -1,3 +1,4 @@
+![SWIRL Logo](https://github.com/sidprobstein/swirl-search/blob/main/docs/images/swirl_logo_notext_200.jpg)
 
 # Welcome!!
 SWIRL is an open source, Federated Search Engine built on python, django, rabbit-mq and celery.
