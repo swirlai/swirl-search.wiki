@@ -39,24 +39,22 @@ The following table describes each one:
 
 ## Installing
 
-There are two ways to add a SearchProvider to any SWIRL installation. 
-
-Manually:
+There are two ways to install SearchProvider. Manually:
 
 1. Go to [http://localhost:8000/swirl/searchproviders/](http://localhost:8000/swirl/searchproviders/)
 2. Go the form at the bottom of the page, and click the "RAW" tab
 3. Paste one SearchProvider sample at a time into the form and press the POST button
 4. SWIRL will respond with the finished SearchProvider
 
-Use the swirl_load.py script:
+You can also use the swirl_load.py script included with the SWIRL distribution:
 
-1. Open a terminal, cd to the swirl root directory, and execute:
+1. Open a terminal, cd to the swirl directory, and execute:
 
 ```
-python scripts/swirl_load.py SearchProviders/provider-name.json -u admin -p password
+python scripts/swirl_load.py SearchProviders/provider-name.json -u admin -p your-admin-password
 ```
 
-2. This will load all providers in the specified file at once.
+2. The script will load all providers in the specified file at once and confirm.
 3. Go to [http://localhost:8000/swirl/searchproviders/](http://localhost:8000/swirl/searchproviders/) to see them!
 
 <br/>
@@ -170,8 +168,6 @@ The credentials in this case are passed to the connector for use. Consult the sp
 
 <br/>
 
-<br/>
-
 # Search
 
 Search objects are JSON dictionaries. Each defines the search some user or system desires to have run. 
@@ -225,9 +221,9 @@ This variation requests date sorted results from all providers, and round robin 
 }
 ```
 
-You can use relevancy with date=sort just fine, it means you'll get the most relevant and freshest results.
+You can use relevancy with date=sort just fine, it means you'll get the freshest, most relevant results.
 
-Once you have identified a Search definition:
+To create a Search object:
 
 1. Go to http://localhost:8000/swirl/search/
 2. Go to the form at the bottom of the page
@@ -239,36 +235,32 @@ SWIRL will respond with the newly created Search Object, including the id for it
 
 ![SWIRL Search Created - Google PSE Example](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_search_created.png)
 
-Important: note the id down. We'll use it in the next step to get results.
+Important: note the id down. It's required in the next step to get unified, relevancy ranked results.
 
 :small_blue_star: To learn about the many options that can be specified as part of a Search, refer to the [Search](#search-object) Object Reference.
 
-### Using the OpenSearch Interface
+## Using OpenSearch
 
-You can also quickly run a search using the OpenSearch interface. This involves adding "?q=your-query-string" to the search URL. 
-For example: http://127.0.0.1:8000/swirl/search?q=your-query-here
+To create a Search object where you only specify the query_string, accepting the defaults otherwise, use the OpenSearch interface. 
+This involves adding "?q=your-query-string" to the search API endpoint.
 
-:stopwatch: SWIRL will not respond immediately when you request this URL. Be patient. 
+For example: [http://localhost:8000/swirl/search?q=your-query-here](http://localhost:8000/swirl/search?q=your-query-here])
 
-After 5 or so seconds, SWIRL will redirect you to the fully mixed results page!!
+:stopwatch: SWIRL will not respond immediately when you request this URL - be patient!
+
+After 5-7 seconds, SWIRL will redirect you to the fully mixed results page:
 
 ![SWIRL Unified Results - Google PSE Example](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_results_mixed_1.png)
 
-Note that are significant limitations to the OpenSearch interface:
+:key: There are some significant limitations to the OpenSearch interface:
 
 * You must URL encode your query; for text queries, this mostly means turning spaces into + signs
-* All configured SearchProviders are queried
-* Error handling is limited; if no results appear, you should remove the ?q= from the URL and reload to get the list of search objects, and
-see the Search.status.
+* All active SearchProviders are queried
+* Error handling is limited; if no results appear check the Search object by opening http://localhost:8000/swirl/search/your-search-id/
 
 :star: Here's a free URL encoder you can use if hand querying: https://www.freeformatter.com/url-encoder.html
 
-:warning: There is some evidence that browser prefetching can sometimes send SWIRL a request before you type it
-thus creating *two* swirl objects. 
-
-Please [report this to suppport](#get-support) if it happens. We hope to resolve it in the next release.
-
-## Managing Searches
+## Managing
 
 You can edit any Search by adding the id to the end of the /swirl/search URL. For example: http://127.0.0.1:8000/swirl/search/1/  
 
@@ -281,7 +273,7 @@ From here, you can use the form to:
 
 If you delete a Search, the associated Result objects are immediately deleted as well. This may be changed in a future release.
 
-### Re-Starting, Re-Running & Re-Scoring a Search
+## Re-Starting, Re-Running & Re-Scoring
 
 The following options are available to handle failed searches, partial results, or changes to relevancy that you want to run without re-requesting results from SearchProviders.
 
@@ -291,7 +283,7 @@ The following options are available to handle failed searches, partial results, 
 | Re-run | Discards any partial results, resets search status, starts over | http://127.0.0.1:8000/swirl/search?rerun=1 |
 | Re-score | Repeats post-result-processing for the specified search; after 7s it redirects to the mixer view | http://127.0.0.1:8000/swirl/search?rescore=1 |
 
-### Enabling Spell Correction
+## Spell Correction
 
 To specify spelling correction for the Search.query_string, add this option to the Search object:
 
@@ -308,7 +300,7 @@ If you want to apply spellcheck to a single provider, put it in the SearchProvid
 :warning: Use Spellcheck cautiously as it tends to cause a lack of results from sources that have sparse indexes, i.e. not a lot of results. 
 It is likely not necessary to use at all with Google PSE, since they already correct the query. (It probably doesn't hurt in this scenario, though.)
 
-### Search Expiration
+## Expiration
 
 If your SWIRL installation is using the [Search Expiration Service](#search-expiration-service), then users can specify the retention setting for each Search. 
 
@@ -323,46 +315,32 @@ The following table describes the Search.retention field:
 
 The exact time of expiration is determined by the [Celery Beat Configuration](#configuring-celery-beats--rabbitmq) and the [Search Expiration Service](#search-expiration-service) configuration. 
 
-## Managing Results
+<br/>
+
+# Results
 
 A Result object is the clean, normalized result for a single Search, from a single SearchProvider. It includes metadata about the SearchProvider.
 
 ![SWIRL Result Object - Google PSE Example](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_result_individual.png)
 
-If you want to review all the results from a Search, use a [Result Mixer](#result-mixer-modules) instead.
+Developers are free to operate on individual Results as needed for their application. However, the goal of SWIRL (and [federated search](#what-is-federated-search) in general) is to provide unified results from all sources. SWIRL uses Mixers to make this quick and easy!
 
-They are created asynchronously during the federation process. They become available for retrieval by search id as soon as a Search.status ends in _READY. HTTP/503 will occur if they are requested prior to this.
+<br/>
 
-It is not typical for a user to create a Result object. SWIRL creates them as the result of federated search. 
+# Mixers
 
-### Deleting a Result
+Result Mixers organize multiple Result objects from multiple SearchProviders into a unified result set. They operate only on landed (saved) Results, not live/raw federated data. They can be safely run again and again and will reflect any changes in Result data. 
 
-To delete a result Object - for example if you re-run a Search - add the id of the Result to the Result URL. For example: http://127.0.0.1:8000/swirl/results/1
+To retrieve the default unified results for a Search, add ?search_id= and the id of the Search to the Result API endpoint:
 
-From here, you can use the form to:
-
-* DELETE it, forever
-* Edit the body of the request and PUT it back
-
-If you delete a Result set, it will not delete the associated Search.
-
-## Viewing Unified Results
-
-The main goal of SWIRL specifically, and [federated search](#what-is-federated-search) in general is to see unified results - from all sources. 
-
-Result Mixers are SWIRL modules that do exactly that - organizing results from multiple SearchProviders into a unified result set, including metadata. 
-Mixers operate on landed Result data. They can be run again and again and reflect any changes in Result Data. 
-
-To retrieve the default unified results for a Search, add ?search_id= and the id of the Search to the Result URL.
-
-:star: For example: http://127.0.0.1:8000/swirl/results?search_id=1
+:star: For example: http://localhost:8000/swirl/results?search_id=1
 
 SWIRL will respond by having the result_mixer specified in the Search object present the unified results.
 
 ![SWIRL Unified Results - Google PSE Examples](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_results_mixed_1.png)
 ![SWIRL Unified Results - Google PSE Examples](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_results_mixed_2.png)
 
-### Specifying a Different Mixer
+## Specifying
 
 You can specify a different Mixer on-the-fly by adding the URL parameter result_mixer. 
 The following table presents the current mixer options:
@@ -375,14 +353,14 @@ The following table presents the current mixer options:
 | stack_2_mixer | Organizes results by taking 2 from each responding source, alternating | Good for cross sections of data with 4-6 providers |
 | stack_3_mixer | Organizes results by taking 3 from each responding source, alternating | Good for cross sections of data with few providers | 
 
-:star: For example: http://127.0.0.1:8000/swirl/results?search_id=1&result_mixer=stack_2_mixer
+:star: For example: http://localhost:8000/swirl/results?search_id=1&result_mixer=stack_2_mixer
 
 ![SWIRL Unified Results - Stack Mixer - Google PSE Examples](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_results_mixer_change_1.png)
 ![SWIRL Unified Results - Stack Mixer - Google PSE Examples](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_results_mixer_change_2.png)
 
 SWIRL will respond by having the specified mixer present the unified results.
 
-### Understanding Relevancy
+## Relevancy
 
 When the result_mixer is set to relevancy_mixer, and the search.post_result_processor is set to cosine_relevancy_processor - the defaults - SWIRL will return a result set that features the most relevant responses to the search, across all sources.
 
@@ -390,11 +368,11 @@ When the result_mixer is set to relevancy_mixer, and the search.post_result_proc
 TO DO 
 ```
 
-Note that SWIRL also provides the rank value, which is the result number assigned by the responding source. This allows you to see what SWIRL thought was relevant vs what the sources thought.
+Note that SWIRL also delivers the rank value - the result number assigned by the responding source. This allows you to see what SWIRL viewed as was relevant vs what the sources did.
 
-Relevancy scores are actually assigned during post-result processing by the [cosine_relevancy_processor](../swirl/processors/relevancy.py). This processor scores each result using [weighted cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity) between the query and the matching result fields. 
+Relevancy scores are assigned during post-result processing by the [cosine_relevancy_processor](../swirl/processors/relevancy.py). This processor scores each result using [weighted cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity) between the query and the matching result fields. 
 
-It also boosts results based on:
+SWIRL also boosts results based on:
 
 * Each query terms matched 
 * Each two-word phrase from the query matched
@@ -402,7 +380,7 @@ It also boosts results based on:
 
 If you want to configure the weights, modify the RELEVANCY_CONFIG dictionary in the relevancy.py module linked above.
 
-### Paging Through Results
+## Paging 
 
 Get more results by adding a page parameter. For example:
 
@@ -412,3 +390,19 @@ Get more results by adding a page parameter. For example:
 
 If you need more mixed results, increase the results_per_query value in your SearchProviders. A setting of 20 or 50 or 100 
 will ensure that you have lots of results to page through with the mixer.
+
+They are created asynchronously during the federation process. They become available for retrieval by search id as soon as a Search.status ends in _READY. HTTP/503 will occur if they are requested prior to this.
+
+It is not typical for a user to create a Result object. SWIRL usually creates them as the result of federated search. 
+
+## Managing
+
+To delete a result Object - for example if you re-run a Search - add the id of the Result to the Result URL. For example: http://127.0.0.1:8000/swirl/results/1
+
+From here, you can use the form to:
+
+* DELETE it, forever
+* Edit the body of the request and PUT it back
+
+If you delete a Result set, it will not delete the associated Search.
+
