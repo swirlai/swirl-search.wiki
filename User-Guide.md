@@ -57,11 +57,7 @@ python scripts/swirl_load.py SearchProviders/provider-name.json -u admin -p your
 2. The script will load all providers in the specified file at once and confirm.
 3. Go to [http://localhost:8000/swirl/searchproviders/](http://localhost:8000/swirl/searchproviders/) to see them!
 
-<br/>
-
 ![SWIRL SearchProviders List - Google PSE Examples](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_spl_list.png)
-
-<br/>
 
 ## Editing
 
@@ -165,8 +161,6 @@ This connector binds the credentials directly to the URL. Other connectors may h
 ```
 
 The credentials in this case are passed to the connector for use. Consult the specific [connector](#connector-modules) for more details.
-
-<br/>
 
 # Search
 
@@ -314,8 +308,6 @@ The following table describes the Search.retention field:
 | 3 | Retain for 1 month |
 
 The exact time of expiration is determined by the [Celery Beat Configuration](#configuring-celery-beats--rabbitmq) and the [Search Expiration Service](#search-expiration-service) configuration. 
-
-<br/>
 
 # Results
 
