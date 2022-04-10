@@ -117,10 +117,11 @@ Here are three examples:
 The following table explains the options available in result_mappings:
 
 | Mapping Format | Meaning | Example | 
+| -------------- | ------- | ------- | 
 | source_key = swirl_key | This maps a key from the source provider's raw format to SWIRL's result schema. Note that source_key may be a json path. |  link=url, _source.email=body |
-| 'template {variable} etc'=swirl_key | This allows multiple provider raw format fields to be turned into a stringthat is then copied to SWIRL results or payload. Note you may not use a comma in the string, even though it is a field | '{x}: {y}'=title |
+| 'template {variable} etc'=swirl_key | This allows multiple provider raw format fields to be turned into a string that is then copied to SWIRL results or payload; note you may not use a comma in the string, even though it is a field | '{x}: {y}'=title |
 | source_key | This maps a key from the source provider's raw format to SWIRL's result payload. | cacheId, _source.products |
-| NO_PAYLOAD | Without this directive, SWIRL copies all result keys from the searchprovider to the payload. If included, NO_PAYLOAD instructs SWIRL not to copy any field that is not explicitly mapped.| NO_PAYLOAD |
+| NO_PAYLOAD | Without this directive, SWIRL copies all result keys from the SearchProvider to the payload. If included, NO_PAYLOAD instructs SWIRL not to copy any field that is not explicitly mapped.| NO_PAYLOAD |
 
 ### Using the Payload
 
