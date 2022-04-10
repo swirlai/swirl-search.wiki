@@ -42,7 +42,7 @@ This will load the providers in the file all at once.
 
 <br/>
 
-![SWIRL SearchProviders List - Google PSE Examples](./images/pse/swirl_spl_list.png)
+![SWIRL SearchProviders List - Google PSE Examples](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_spl_list.png)
 
 <br/>
 
