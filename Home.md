@@ -1,13 +1,16 @@
+![SWIRL Logo](https://github.com/sidprobstein/swirl-search/blob/main/docs/images/swirl_logo_notext_200.jpg)
+
+SWIRL is a Federated Search Engine built on python, django, rabbit-mq and celery. It exposes a set of RESTful APIs that make it quick and easy for search developers, data scientists and even power users to build or extend applications to include searching, alerting and viewing unified results from any number of sources without extracting or indexing ANYTHING, in a fraction of the expected time.
+
+SWIRL is available under the Apache 2.0 license. Enterprise features, support and consulting services are available from team members and associated partner companies. Please [contact swirl](mailto:swirl@probstein.com) for more information.
+
 # What is Federated Search?
 
 [Federated search](https://en.wikipedia.org/wiki/Federated_search) is a technical approach in which a "federator" accepts a search from some user or system and brokers ("federates") the search with other search engines -- waiting for replies from all, then returning a unified result set, ideally with the best results ranked first.
 
-Federated search is very different from traditional ["enterprise" search](https://en.wikipedia.org/wiki/Enterprise_search) which involves [extracting content from every source](https://en.wikipedia.org/wiki/Extract,_transform,_load), mapping it to a new schema and then [indexing it](https://en.wikipedia.org/wiki/Search_engine_indexing). That takes months and often costs millions of dollars. Federated search leaves the data where it is and relies on the silo's own search or query engine to get access. Federation takes a fraction of the time and cost, and the reality is, users may not notice a difference in quality. As a developer, data scientist or engineering manager who has worked with enterprise search before, you will notice how much more time you have to work on other things...
+Federated search is very different from traditional ["enterprise" search](https://en.wikipedia.org/wiki/Enterprise_search) which involves [extracting content from every source](https://en.wikipedia.org/wiki/Extract,_transform,_load), mapping it to a new schema and then [indexing it](https://en.wikipedia.org/wiki/Search_engine_indexing). That takes months and often costs millions of dollars. Federated search leaves the data where it is and relies on the silo's own search or query engine to get access. Federation takes a fraction of the time and cost, and the reality is, users may not notice a difference in quality. As a developer, data scientist or engineering manager who has worked with enterprise search before, you will notice how much more time you have to work on other things!
 
-# What is SWIRL?
-[SWIRL](https://github.com/sidprobstein/swirl-search/) is an open source, federated search engine, designed to make it quick and easy for developers and data scientists to add federated search to their applications, platforms or data science environments - with little or no code required, especially for common search engines like Elastic or SOLR. (And when you do have to write code, SWIRL makes it simple by providing examples you can copy and modify for your own purposes - all in python.)
-
-# Glossary
+# Glossary of Terms
 
 | Term | Meaning | 
 | ---- | ------- |
