@@ -4,16 +4,14 @@
 
 ## Managing
 
-SearchProviders are the essential element of SWIRL. They make it quick and easy to connect to, and search, many instances of the same
-type of search engine - or very similar ones. 
+SearchProviders are the essential element of SWIRL. They make it quick and easy to search across many search engines without
+writing any code. They are implemented as JSON dictionaries. 
 
-### Samples
+SWIRL includes a bunch of pre-built definitions so you can get started right away. 
 
-SearchProviders are JSON objects. Here are an assortment to get started with:
+:star: [SearchProvider Examples](https://github.com/sidprobstein/swirl-search/tree/main/SearchProviders)
 
-:star: [SearchProvider Examples](../SearchProviders/)
-
-The following table describes each sample:
+The following table describes each one:
 
 | SearchProvider | Description | Notes |
 | -------------- | ----------- | ----- | 
@@ -26,23 +24,25 @@ The following table describes each sample:
 
 ## Installing
 
-There are two ways to do this.
+There are two ways to add a SearchProvider to any SWIRL installation. 
 
 Manually:
 
-1. Go to http://127.0.0.1:8000/swirl/searchproviders/ 
+1. Go to [http://localhost:8000/swirl/searchproviders/](http://localhost:8000/swirl/searchproviders/)
 2. Go the form at the bottom of the page, and click the "RAW" tab
 3. Paste one SearchProvider sample at a time into the form and press the POST button
+4. SWIRL will respond with the finished SearchProvider
 
-Or, you can use swirl_load.py:
+Use the swirl_load.py script:
 
-Open a terminal, cd to the swirl root directory, and execute:
+1. Open a terminal, cd to the swirl root directory, and execute:
 
 ```
 python scripts/swirl_load.py SearchProviders/provider-name.json -u admin -p password
 ```
 
-This will load the providers in the file all at once.
+2. This will load all providers in the specified file at once.
+3. Go to [http://localhost:8000/swirl/searchproviders/](http://localhost:8000/swirl/searchproviders/) to see them!
 
 <br/>
 
@@ -52,7 +52,7 @@ This will load the providers in the file all at once.
 
 ## Editing
 
-You can edit any SearchProvider by adding the id to the end of the /swirl/searchproviders URL. For example: http://127.0.0.1:8000/swirl/searchproviders/1/  
+Edit any SearchProvider by adding the id to the end of the /swirl/searchproviders URL. For example: http://127.0.0.1:8000/swirl/searchproviders/1/  
 
 ![SWIRL Search Provider Instance - Google PSE Example](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_sp_instance.png)
 
@@ -61,11 +61,7 @@ From here, you can use the form to:
 * DELETE it, forever
 * Edit the body of the request and PUT it back
 
-## Understanding Mappings 
-
-This section explains Query and Result Mappings and how to use them with SearchProviders.
-
-### Query Mappings
+## Query Mappings
 
 SearchProvider.query_mappings arekey/value pairs that are bound to the SearchProvider.query_template during Search Federation.
 They must be in the form key=value. Each key placed in the query_mappings must appear in the query_template, wrapped in braces.
@@ -98,7 +94,7 @@ The following table explains the options available in query_mappings:
 
 :warning: Although result mappings support key only mappings, query mappings support only key=value.
 
-### Result Mappings
+## Result Mappings
 
 SearchProvider.result_mappings determine how source results are mapped to the SWIRL result schema. They are similar to query_mappings, but there are some important differences. Most significantly, you can use json paths to access arbitrary json schemas that you may get back from SearchProviders. 
 
@@ -127,7 +123,7 @@ The following table explains the options available in result_mappings:
 | source_key | This maps a key from the source provider's raw format to SWIRL's result payload. | cacheId, _source.products |
 | NO_PAYLOAD | Without this directive, SWIRL copies all result keys from the SearchProvider to the payload. If included, NO_PAYLOAD instructs SWIRL not to copy any field that is not explicitly mapped.| NO_PAYLOAD |
 
-### Using the Payload
+## The Payload Field
 
 The payload is a JSON list structure that can hold arbitrary data structures. This is only meaningful if you also specify NO_PAYLOAD. If you don't specify this keyword, you will get all SearchProvider raw data mapped into this field.
 
@@ -163,10 +159,7 @@ The credentials in this case are passed to the connector for use. Consult the sp
 
 # Search
 
-## Using OpenSearch
-
-## Using the SWIRL Search API
-
+As noted in the []
 Search objects are JSON dictionaries that define a search that some user or system desires to have run. 
 
 The only required property is some query_string with the actual text. All other properties are optional when creating a Search object. They will have the default values shown below.
