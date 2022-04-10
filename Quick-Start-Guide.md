@@ -2,9 +2,9 @@
 
 ## Assumptions
 
-* Python 3.9 or later installed and runs when you type 'python' at the terminal
-* Homebrew installed
+* Python 3.9 or later installed and runs when you type 'python' at the terminal (not python3) or, via [venv](https://docs.python.org/3/library/venv.html) or [pyenv](https://github.com/pyenv/pyenv) etc
 * Pip installed
+* [Homebrew](https://brew.sh/) installed
 
 ## Packages
 
@@ -31,7 +31,7 @@ pip install spacy
 python -m spacy download en_core_web_md
 ```
 
-## Get SWIRL
+## Download SWIRL
 
 ```
 git clone https://github.com/sidprobstein/swirl-search
@@ -60,6 +60,6 @@ python swirl.py start
 python scripts/swirl_load.py SearchProviders/google_pse.json -u admin -p password
 ```
 
-## Browse to:
+## Open Search API
 
 [http://localhost:8000/swirl/search?q=strategy](http://localhost:8000/swirl/search?q=strategy)
