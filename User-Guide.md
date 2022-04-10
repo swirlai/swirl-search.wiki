@@ -1,9 +1,13 @@
-## Managing SearchProviders
+![SWIRL Logo](https://github.com/sidprobstein/swirl-search/blob/main/docs/images/swirl_logo_notext_200.jpg)
+
+# SearchProviders
+
+## Managing
 
 SearchProviders are the essential element of SWIRL. They make it quick and easy to connect to, and search, many instances of the same
 type of search engine - or very similar ones. 
 
-### Sample SearchProviders
+### Samples
 
 SearchProviders are JSON objects. Here are an assortment to get started with:
 
@@ -20,7 +24,7 @@ The following table describes each sample:
 | google_pse.json | 3 google programmable search engines (PSE) based on OpenSearch | 
 | http_get_with_auth.json | generic http query with basic authentication | requires url, credentials | 
 
-## Installing SearchProviders
+## Installing
 
 There are two ways to do this.
 
@@ -46,7 +50,7 @@ This will load the providers in the file all at once.
 
 <br/>
 
-## Editing SearchProviders
+## Editing
 
 You can edit any SearchProvider by adding the id to the end of the /swirl/searchproviders URL. For example: http://127.0.0.1:8000/swirl/searchproviders/1/  
 
@@ -131,7 +135,7 @@ After you map the fields you want, the way you want them, then add the directive
 
 :key: To use NO_PAYLOAD most effectively, send your first query to a SearchProvider without it to see what you get back in the payload.
 
-### Understanding Credentials
+### Credentials
 
 The credentials property stores any required authentication information for the SearchProvider. It is expected to be in key=value format.
 
@@ -153,22 +157,25 @@ This connector binds the credentials directly to the URL. Other connectors may h
 
 The credentials in this case are passed to the connector for use. Consult the specific [connector](#connector-modules) for more details.
 
-## Running Searches
+<br/>
 
-There are two ways to run searches. 
+<br/>
 
-### Create a Search Object
+# Search
 
-Searches are JSON dictionaries that define a search that some user or system desires to have run. 
+## Using OpenSearch
+
+## Using the SWIRL Search API
+
+Search objects are JSON dictionaries that define a search that some user or system desires to have run. 
 
 The only required property is some query_string with the actual text. All other properties are optional when creating a Search object. They will have the default values shown below.
 
-### Example Searches
+# Examples
 
 :star: [Search JSON Examples](../Searches/)
 
 This query will run the default configuration, which will include 10 results and use of the relevancy_mixer.
-
 
 ```
 {
