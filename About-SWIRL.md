@@ -6,3 +6,15 @@ Federated search is very different from traditional ["enterprise" search](https:
 
 # What is SWIRL?
 [SWIRL](https://github.com/sidprobstein/swirl-search/) is an open source, federated search engine, designed to make it quick and easy for developers and data scientists to add federated search to their applications, platforms or data science environments - with little or no code required, especially for common search engines like Elastic or SOLR. (And when you do have to write code, SWIRL makes it simple by providing examples you can copy and modify for your own purposes - all in python.)
+
+# Glossary
+
+| Term | Meaning | 
+| ---- | ------- |
+| SearchProvider | An object defining some searchable source. It includes metadata identifying the type of connector used to search the source and more. |
+| Search | An object defining a query that some user or system desires to have run. It includes the query_string with the actual text, and metadata. Most of the metadata is optional.|
+| Query | Search engines make a distinction between the act of searching, and what goes into a search. The user's keywords or other search terms are usually referred to as a query. SWIRL follows this convention whenever possible, but, at times, may refer to a search as a query. Sorry about that.|
+| Connector | A SWIRL module that can connect to, and query, a particular type of source provider. Connectors are a wrapper around some existing python package such as request.get or elasticsearch.|
+| Processors | a SWIRL module that can process search (query) or result content, in source-specific or generic format. They transform whatever they accept in various ways, for example removing control characters from a search, or spell checking it, re-mapping source provider result format's to SWIRL's, and much more.|
+| Result | An object defining results from one SearchProvider during the federated search process in response to the creation of a Search object. It includes metadata about the SearchProvider. Much of the metadata is optional.|
+| Mixer | A SWIRL module that organizes results from multiple SearchProviders into a unified result set. It includes metadata from all SearchProviders as well as the Search itself.| 
