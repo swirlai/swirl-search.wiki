@@ -1,3 +1,5 @@
+![SWIRL Logo](https://github.com/sidprobstein/swirl-search/blob/main/docs/images/swirl_logo_notext_200.jpg)
+
 ## Assumptions
 
 * Python 3.9 or later installed and runs when you type 'python' at the terminal
