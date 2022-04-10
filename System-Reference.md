@@ -1,6 +1,6 @@
 # Architecture
 
-![SWIRL Federated Search Architecture](/docs/images/swirl_arch.png)
+![SWIRL Federated Search Architecture](https://github.com/sidprobstein/swirl-search/blob/main/docs/images/swirl_arch.png)
 
 # Workflow
 
