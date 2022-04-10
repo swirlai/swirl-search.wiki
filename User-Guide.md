@@ -1,8 +1,23 @@
 ![SWIRL Logo](https://github.com/sidprobstein/swirl-search/blob/main/docs/images/swirl_logo_notext_200.jpg)
 
-# SearchProviders
+# Overview
 
-## Managing
+SWIRL is a Federated Search Engine. It exposes a set of RESTful APIs that make it quick and easy for search developers, data scientists and even power users to build or extend applications to include searching, alerting and viewing unified results from any number of sources.
+
+To run a federated search:
+
+1. Configure one or more SearchProviders
+2. Create a Search object; SWIRL will immediately respond with the id of this object
+3. Wait for the Search object to have status ending in "_READY" - usually 5 to 7 seconds
+4. Retrieve unified, relevancy ranked results
+
+SWIRL operates asynchronously. When the Search object is created in step #2, SWIRL provides the id of the object so that the caller can check on status. (Future releases will use a webhook, either in callback or channel mode.) SWIRL manages the search federation process lifecycle - usually 5-7 seconds in total - updating the Search object status in real time. 
+
+When results are ready for consumption, a separate API call retrieves unified, relevancy ranked results for display.
+
+The following sections describe how to work with these three objects.
+
+# SearchProviders
 
 SearchProviders are the essential element of SWIRL. They make it quick and easy to search across many search engines without
 writing any code. They are implemented as JSON dictionaries. 
@@ -131,7 +146,7 @@ After you map the fields you want, the way you want them, then add the directive
 
 :key: To use NO_PAYLOAD most effectively, send your first query to a SearchProvider without it to see what you get back in the payload.
 
-### Credentials
+## Credentials
 
 The credentials property stores any required authentication information for the SearchProvider. It is expected to be in key=value format.
 
@@ -159,12 +174,9 @@ The credentials in this case are passed to the connector for use. Consult the sp
 
 # Search
 
-As noted in the []
-Search objects are JSON dictionaries that define a search that some user or system desires to have run. 
+Search objects are JSON dictionaries. Each defines the search some user or system desires to have run. 
 
-The only required property is some query_string with the actual text. All other properties are optional when creating a Search object. They will have the default values shown below.
-
-# Examples
+The only required property is some query_string with the actual text. All other properties are optional when creating a Search object. They will have the default values shown below. As SWIRL executes a search, asynchronously, it will update properties of the Search object like status and result_url in real time.
 
 :star: [Search JSON Examples](../Searches/)
 
@@ -200,6 +212,7 @@ Here's the same query requesting 20 results from source provider 1 and 3 only, w
     "retention": 1 
 }
 ```
+
 Note the retention setting will cause the search to be deleted after 1 hour, assuming the [Search Expiration Service](#search-expiration-service) is running.
 
 This variation requests date sorted results from all providers, and round robin mixing instead of relevancy.
@@ -216,7 +229,7 @@ You can use relevancy with date=sort just fine, it means you'll get the most rel
 
 Once you have identified a Search definition:
 
-1. Go to http://127.0.0.1:8000/swirl/search/
+1. Go to http://localhost:8000/swirl/search/
 2. Go to the form at the bottom of the page
 3. Change the form to "Raw data" mode and clear any pre-built input
 4. Copy/paste the example 
@@ -226,7 +239,7 @@ SWIRL will respond with the newly created Search Object, including the id for it
 
 ![SWIRL Search Created - Google PSE Example](https://github.com/sidprobstein/swirl-search/raw/main/docs/images/pse/swirl_search_created.png)
 
-### Important: note the id down. We'll use it in the next step to get results.
+Important: note the id down. We'll use it in the next step to get results.
 
 :small_blue_star: To learn about the many options that can be specified as part of a Search, refer to the [Search](#search-object) Object Reference.
 
