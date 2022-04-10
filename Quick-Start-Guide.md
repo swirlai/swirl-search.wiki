@@ -52,12 +52,12 @@ python manage.py createsuperuser --email admin@example.com --username admin
 python swirl.py start
 ```
 
-# Feed SearchProviders
+## Feed SearchProviders
 
 ```
 python scripts/swirl_load.py SearchProviders/google_pse.json -u admin -p password
 ```
 
-# Browse to:
+## Browse to:
 
 [http://localhost:8000/swirl/search?q=strategy](http://localhost:8000/swirl/search?q=strategy)
