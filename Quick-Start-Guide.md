@@ -1,10 +1,10 @@
-# Assumptions
+## Assumptions
 
 * Python 3.9 or later installed and runs when you type 'python' at the terminal
 * Homebrew installed
 * Pip installed
 
-# Packages
+## Packages
 
 ```
 brew update
@@ -29,24 +29,24 @@ pip install spacy
 python -m spacy download en_core_web_md
 ```
 
-# Get SWIRL
+## Get SWIRL
 
 ```
 git clone https://github.com/sidprobstein/swirl-search
 ```
 
-# Setup SWIRL
+## Setup SWIRL
 ```
 python swirl.py setup
 ```
 
-# Create Superuser
+## Create Superuser
 
 ```
 python manage.py createsuperuser --email admin@example.com --username admin
 ```
 
-# Start SWIRL
+## Start SWIRL
 
 ```
 python swirl.py start
