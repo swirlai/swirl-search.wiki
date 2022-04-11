@@ -13,7 +13,7 @@ Federated search is very different from traditional ["enterprise" search](https:
 # Glossary
 
 | Term | Meaning | 
-| ---- | ------- |
+| ------------------------------ | ------- |
 | SearchProvider | An object defining some searchable source. It includes metadata identifying the type of connector used to search the source and more. |
 | Search | An object defining a query that some user or system desires to have run. It includes the query_string with the actual text, and metadata. Most of the metadata is optional.|
 | Query | Search engines make a distinction between the act of searching, and what goes into a search. The user's keywords or other search terms are usually referred to as a query. SWIRL follows this convention whenever possible, but, at times, may refer to a search as a query. Sorry about that. |
