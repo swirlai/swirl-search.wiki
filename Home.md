@@ -2,7 +2,7 @@
 
 SWIRL is a Federated Search Engine built on python, django, rabbit-mq and celery. It exposes a set of RESTful APIs that make it quick and easy for search developers, data scientists and even power users to build or extend applications to include searching, alerting and viewing unified results from any number of sources without extracting or indexing ANYTHING, in a fraction of the expected time.
 
-SWIRL is available under the Apache 2.0 license. Enterprise features, support and consulting services are available from team members and associated partner companies. Please [contact swirl](mailto:swirl@probstein.com) for more information.
+SWIRL is available under the [Apache 2.0 license](https://github.com/sidprobstein/swirl-search/blob/main/LICENSE). Enterprise features, support and consulting services are available from team members and associated partner companies. Please [contact swirl](mailto:swirl@probstein.com) for more information.
 
 # What is Federated Search?
 
