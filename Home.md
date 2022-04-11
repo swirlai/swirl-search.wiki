@@ -10,7 +10,7 @@ SWIRL is available under the Apache 2.0 license. Enterprise features, support an
 
 Federated search is very different from traditional ["enterprise" search](https://en.wikipedia.org/wiki/Enterprise_search) which involves [extracting content from every source](https://en.wikipedia.org/wiki/Extract,_transform,_load), mapping it to a new schema and then [indexing it](https://en.wikipedia.org/wiki/Search_engine_indexing). That takes months and often costs millions of dollars. Federated search leaves the data where it is and relies on the silo's own search or query engine to get access. Federation takes a fraction of the time and cost, and the reality is, users may not notice a difference in quality. As a developer, data scientist or engineering manager who has worked with enterprise search before, you will notice how much more time you have to work on other things!
 
-# Glossary of Terms
+# Glossary of SWIRL Objects
 
 | Term | Meaning | 
 | ---- | ------- |
