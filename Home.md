@@ -1,8 +1,8 @@
 ![SWIRL Logo](https://github.com/sidprobstein/swirl-search/blob/main/docs/images/swirl_logo_1024.jpg)
 
-SWIRL is a Federated Search Engine built on python, django, rabbit-mq, and celery. It exposes a set of RESTful APIs that make it quick and easy for search developers, data scientists, and even power users to build or extend applications to include searching, alerting, and viewing unified results from any number of sources without extracting or indexing ANYTHING, in a fraction of the expected time.
+# SWIRL FEDERATED SEARCH ENGINE
 
-SWIRL is available under the [Apache 2.0 license](https://github.com/sidprobstein/swirl-search/blob/main/LICENSE). Enterprise features, support, and consulting services are available from team members and associated partner companies. Please [contact swirl](mailto:swirl@probstein.com) for more information.
+SWIRL is the first open source, [Federated Search Engine](https://en.wikipedia.org/wiki/Federated_search)! 
 
 # What is Federated Search?
 
@@ -22,3 +22,11 @@ Federated search is very different from traditional ["enterprise" search](https:
 | Result | An object defining results from one `SearchProvider` during the federated search process in response to the creation of a `Search` object. It includes metadata about the `SearchProvider`. Much of the metadata is optional.|
 | Mixer | A SWIRL module that organizes results from multiple `SearchProviders` into a unified result set. It includes metadata from all `SearchProviders` as well as the Search itself.| 
 | Relevancy Ranking | An estimation of the relative value of a given search engine result to the user's query, as compared to all others - to put it simply. For more information: [https://en.wikipedia.org/wiki/Relevance_(information_retrieval)](https://en.wikipedia.org/wiki/Relevance_(information_retrieval)) | 
+
+# Support
+
+:small_blue_diamond: [Create an Issue](https://github.com/sidprobstein/swirl-search/issues) if something doesn't work, isn't clear, or should be documented - we'd love to hear from you!
+
+:small_blue_diamond: Paid support and consulting are available... [contact SWIRL](mailto:swirl@probstein.com) for more information.
+
+<br/>
