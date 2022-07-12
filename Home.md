@@ -1,8 +1,6 @@
 ![SWIRL Logo](https://github.com/sidprobstein/swirl-search/blob/main/docs/images/swirl_logo_1024.jpg)
 
-# SWIRL FEDERATED SEARCH ENGINE
-
-SWIRL is the first open source, [Federated Search Engine](https://en.wikipedia.org/wiki/Federated_search)! 
+<strong>SWIRL is the first open source, [Federated Search Engine](https://en.wikipedia.org/wiki/Federated_search)!</strong>
 
 # What is Federated Search?
 
