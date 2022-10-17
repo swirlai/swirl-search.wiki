@@ -8,9 +8,7 @@
 
 The federated approach differs from traditional [enterprise search engines](https://en.wikipedia.org/wiki/Enterprise_search) that process [copies of all the source data](https://en.wikipedia.org/wiki/Extract,_transform,_load) and [index it](https://en.wikipedia.org/wiki/Search_engine_indexing), which can be costly. 
 
-Federation leaves the data where it is and relies on each silo's own search engine to get access. This makes Federation less suited for deep navigation - across a large e-commerce or data set catalog, for example - but ideal for delivering cross-silo search solutions with a fraction of the effort. For example federated search is excellent for information enrichment, entity analysis (such as competitive, customer, industry or market intelligence), content analytics. 
-
-Federated search can also be used to integrate unstructured data for applications like content curation as well as data science and machine learning.
+Federation leaves the data where it is and relies on each silo's own search engine to get access. This makes federated search less suited for deep navigation - across a large e-commerce or data set catalog, for example - but ideal for delivering cross-silo results with a fraction of the effort. It is also excellent for information enrichment, entity analysis (such as competitive, customer, industry or market intelligence) and integrating unstructured data for content curation, data science and machine learning applications.
 
 # What is SWIRL SEARCH?
 
