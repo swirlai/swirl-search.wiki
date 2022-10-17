@@ -1,7 +1,5 @@
 ![SWIRL Logo](https://raw.githubusercontent.com/sidprobstein/swirl-search/main/docs/images/swirl_logo_1024.jpg)
 
-<strong>SWIRL is the first open source, [Federated Search Engine](https://en.wikipedia.org/wiki/Federated_search)!</strong>
-
 # What is Federated Search?
 
 [Federated search](https://en.wikipedia.org/wiki/Federated_search) is a technical approach in which a search engine or "broker") accepts a query from some user (or system) and then distributes the search to other search engines and waits for the response before delivering a normalized, unified and ideally relevancy-ranked set of results.
