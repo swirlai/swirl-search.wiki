@@ -2,11 +2,11 @@
 
 # What is Federated Search?
 
-[Federated search](https://en.wikipedia.org/wiki/Federated_search) is a technical approach in which a search engine or "broker") accepts a query from some user (or system), distributes the query to other search engines, waits for the response, then returns a normalized, unified and ideally relevancy-ranked set of results.
+[Federated search](https://en.wikipedia.org/wiki/Federated_search) is a technical approach in which a search engine (or "broker") accepts a query from some user (or system), distributes the query to other search engines, waits for the response, then returns a normalized, unified and ideally relevancy-ranked set of results.
 
 ![Federated search diagram](https://raw.githubusercontent.com/sidprobstein/swirl-search/main/docs/images/federation_diagram.png)
 
-The federated approach differs from traditional [enterprise search engines](https://en.wikipedia.org/wiki/Enterprise_search) that process [copies of all the source data](https://en.wikipedia.org/wiki/Extract,_transform,_load) and [index it](https://en.wikipedia.org/wiki/Search_engine_indexing), which can be costly. 
+The federated approach differs from traditional [enterprise search engines](https://en.wikipedia.org/wiki/Enterprise_search) that process [copies of all the source data](https://en.wikipedia.org/wiki/Extract,_transform,_load) and [index them](https://en.wikipedia.org/wiki/Search_engine_indexing), which can be costly. 
 
 Federation leaves the data where it is and relies on each silo's own search engine to get access. This makes federated search less suited for deep navigation - across a large e-commerce or data set catalog, for example - but ideal for delivering cross-silo results with a fraction of the effort. It is also excellent for information enrichment, entity analysis (such as competitive, customer, industry or market intelligence) and integrating unstructured data for content curation, data science and machine learning applications.
 
