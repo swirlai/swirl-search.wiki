@@ -1,34 +1,46 @@
-![SWIRL Logo](https://github.com/sidprobstein/swirl-search/blob/main/docs/images/swirl_logo_1024.jpg)
+![SWIRL Logo](https://raw.githubusercontent.com/sidprobstein/swirl-search/main/docs/images/swirl_logo_1024.jpg)
 
 <strong>SWIRL is the first open source, [Federated Search Engine](https://en.wikipedia.org/wiki/Federated_search)!</strong>
 
 # What is Federated Search?
 
-[Federated search](https://en.wikipedia.org/wiki/Federated_search) is a technical approach in which a broker accepts a search from some user or system and federates the search with other search engines -- waiting for replies from all, then returning a unified result set, ideally with the best results ranked first.
+[Federated search](https://en.wikipedia.org/wiki/Federated_search) is a technical approach in which a search engine or "broker") accepts a query from some user (or system) and then distributes the search to other search engines and waits for the response before delivering a normalized, unified and ideally relevancy-ranked set of results.
 
-Federated search is very different from traditional ["enterprise" search](https://en.wikipedia.org/wiki/Enterprise_search) which involves [extracting content from every source](https://en.wikipedia.org/wiki/Extract,_transform,_load), mapping it to a new schema, and then [indexing it](https://en.wikipedia.org/wiki/Search_engine_indexing). That takes months and often costs millions of dollars. Federated search leaves the data where it is and relies on the silo's own search or query engine to get access. 
+![Federated search diagram](https://raw.githubusercontent.com/sidprobstein/swirl-search/main/docs/images/federation_diagram.png)
 
-Federation solves cross-silo search problems in a fraction of the time, effort, cost and expertise required to use a traditional search index. It is particularly effective at information enrichment, entity analysis (for competitive, customer industry or market intelligence), content analytics, and integrating unstructured data for data science and machine learning applications.
+The federated approach differs from traditional [enterprise search engines](https://en.wikipedia.org/wiki/Enterprise_search) that process [copies of all the source data](https://en.wikipedia.org/wiki/Extract,_transform,_load) and [index it](https://en.wikipedia.org/wiki/Search_engine_indexing), which can be costly. 
 
-If you are a developer, data scientist, or engineering manager who has worked with search engines like elastic or solr before, you'll be amazed by how much more time you have to work on other things!
+Federation leaves the data where it is and relies on each silo's own search engine to get access. This makes Federation less suited for deep navigation - across a large e-commerce or data set catalog, for example - but ideal for delivering cross-silo search solutions with a fraction of the effort. For example federated search is excellent for information enrichment, entity analysis (such as competitive, customer, industry or market intelligence), content analytics. 
 
-# Glossary
+Federated search can also be used to integrate unstructured data for applications like content curation as well as data science and machine learning.
 
-| Term | Meaning | 
-| ---- | ------- |
-| SearchProvider | An object defining some searchable source. It includes metadata identifying the type of connector used to search the source and more. |
-| Search | An object defining a query that some user or system desires to have run. It includes the `query_string` with the actual text, and metadata. Most of the metadata is optional.|
-| Query | Search engines make a distinction between the act of searching and what goes into a search. The user's keywords or other search terms are usually referred to as a query. SWIRL follows this convention whenever possible, but, at times, may refer to a search as a query. Sorry about that. |
-| Connector | A SWIRL module that can connect to, and query, a particular type of source provider. Connectors are a wrapper around some existing python package such as `request.get` or `elasticsearch`.|
-| Processors | A SWIRL module that can process search (query) or result content in a source-specific or generic format. They transform whatever they accept in various ways - for example removing control characters from a search, or spell checking it, re-mapping source provider result formats to SWIRL's, and much more.|
-| Result | An object defining results from one `SearchProvider` during the federated search process in response to the creation of a `Search` object. It includes metadata about the `SearchProvider`. Much of the metadata is optional.|
-| Mixer | A SWIRL module that organizes results from multiple `SearchProviders` into a unified result set. It includes metadata from all `SearchProviders` as well as the Search itself.| 
-| Relevancy Ranking | An estimation of the relative value of a given search engine result to the user's query, as compared to all others - to put it simply. For more information: [https://en.wikipedia.org/wiki/Relevance_(information_retrieval)](https://en.wikipedia.org/wiki/Relevance_(information_retrieval)) | 
+# What is SWIRL SEARCH?
+
+[SWIRL SEARCH](https://github.com/sidprobstein/swirl-search) is the first federated search engine to be released under the Apache 2.0 license. 
+
+Built on the python/django/rabbit/celery stack, and available as a Docker image, SWIRL includes connectors to [elastic](https://www.elastic.co/), [apache solr](https://solr.apache.org/), [Postgresql](https://www.postgresql.org/), [Sqlite3](https://www.sqlite.org/index.html) and generic HTTP/GET/JSON, plus configurations to use them with services like Google PSE, NLResearch.com, newsdata.io and more.
+
+![SWIRL Providers](https://raw.githubusercontent.com/sidprobstein/swirl-search/main/docs/images/swirl_providers_focus.png)
+
+Use SWIRL's swagger'd APIs to run searches and track their progress in real-time, then retrieve unified results, re-ranked by SWIRL's built-in cosine-vector similarity based on [Spacy](https://spacy.io/), plus term and phrase boosts. 
+
+![SWIRL Results](https://raw.githubusercontent.com/sidprobstein/swirl-search/main/docs/images/swirl_results_focus.png)
+
+SWIRL provides a swirl_score and swirl_rank for each item, as well as the original source's ranking, so users can see instantly what was most relevant across all sources. 
+
+Search developers can render the JSON results in any existing UI or framework, without having to normalize the field names. Data scientists and engineers, search managers, analysts and implementers who have worked with elastic or solr will find it easy to add results from any source with a typical search API to their existing search infrastructure. 
+
+# Further Reading
+
+* [User's Guide](2.-User-Guide.md)
+* [Developer's Guide](3.-Developer-Guide.md)
+* [Object Reference](4.-Object-Reference.md)
+* [Admin Guide](5.-Admin-Guide.md)
 
 # Support
 
-:small_blue_diamond: [Create an Issue](https://github.com/sidprobstein/swirl-search/issues) if something doesn't work, isn't clear, or should be documented - we'd love to hear from you!
+* [Create an Issue](https://github.com/sidprobstein/swirl-search/issues) if something doesn't work, isn't clear, or should be documented - please [report it](mailto:swirl-support@probstein.com)!
 
-:small_blue_diamond: Paid support and consulting are available... [contact SWIRL](mailto:swirl@probstein.com) for more information.
+* Paid support, modules and implementation services for SWIRL SEARCH are available. Please [contact SWIRL](mailto:swirl@probstein.com) for more information!
 
 <br/>
