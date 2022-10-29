@@ -34,8 +34,8 @@ Search developers can render the JSON results in any existing UI or framework, w
 
 # Support
 
-* [Create an Issue](https://github.com/sidprobstein/swirl-search/issues) if something doesn't work, isn't clear, or should be documented - please [report it](mailto:swirl-support@probstein.com)!
+* [Create an Issue](https://github.com/sidprobstein/swirl-search/issues) if something doesn't work, isn't clear, or should be documented - please [report it](mailto:support@swirl.today)!
 
-* Paid support, modules and implementation services for SWIRL SEARCH are available. Please [contact SWIRL](mailto:swirl@probstein.com) for more information!
+* Paid support, modules and implementation services for SWIRL SEARCH are available. Please [contact SWIRL](mailto:support@swirl.today) for more information!
 
 <br/>
