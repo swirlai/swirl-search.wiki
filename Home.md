@@ -14,7 +14,7 @@ Federation leaves the data where it is and relies on each silo's own search engi
 
 [SWIRL SEARCH](https://github.com/sidprobstein/swirl-search) is the first federated search engine to be released under the Apache 2.0 license. 
 
-Built on the python/django/rabbit/celery stack, and available as a Docker image, SWIRL includes connectors to [elastic](https://www.elastic.co/), [apache solr](https://solr.apache.org/), [Postgresql](https://www.postgresql.org/), [Sqlite3](https://www.sqlite.org/index.html) and generic HTTP/GET/JSON, plus configurations to use them with services like Google PSE, NLResearch.com, newsdata.io and more.
+Built on the python/django/rabbit/celery stack, and available as a Docker image, SWIRL includes connectors to [elastic](https://www.elastic.co/), [apache solr](https://solr.apache.org/), [PostgreSQL](https://www.postgresql.org/), [Sqlite3](https://www.sqlite.org/index.html) and generic HTTP/GET/JSON, plus configurations to use them with services like Google PSE, NLResearch.com, newsdata.io and more.
 
 ![SWIRL Providers](https://raw.githubusercontent.com/sidprobstein/swirl-search/main/docs/images/swirl_providers_focus.png)
 
