@@ -1,6 +1,6 @@
-<img alt='SWIRL Logo' src='https://raw.githubusercontent.com/sidprobstein/swirl-search/main/docs/images/swirl_logo_notext_200.jpg' width=38 align=right /></h1>
+<img alt='SWIRL Logo' src='https://raw.githubusercontent.com/sidprobstein/swirl-search/main/docs/images/swirl_logo_notext_200.jpg' width=38 align=right />
 
-## What is Federated Search?
+# What is Federated Search?
 
 [Federated search](https://en.wikipedia.org/wiki/Federated_search) is a technical approach in which a search engine (or "broker") accepts a query from some user (or system), distributes the query to other search engines, waits for the response, then returns a normalized, unified and ideally relevancy-ranked set of results.
 
