@@ -24,11 +24,12 @@ SWIRL provides a swirl_score and swirl_rank for each item, as well as the origin
 
 Search developers can render the JSON results in any existing UI or framework, without having to normalize the field names. Data scientists and engineers, search managers, analysts and implementers who have worked with elastic or solr will find it easy to add results from any source with a typical search API to their existing search infrastructure. 
 
-# Further Reading
+# Documentation Wiki
 
 * [Quick Start](https://github.com/sidprobstein/swirl-search/wiki/1.-Quick-Start)
 * [User's Guide](https://github.com/sidprobstein/swirl-search/wiki/2.-User-Guide)
 * [Developer's Guide](https://github.com/sidprobstein/swirl-search/wiki/3.-Developer-Guide)
+* [Admin's Guide](https://github.com/sidprobstein/swirl-search/wiki/4.-Admin-Guide)
 
 # Support
 
