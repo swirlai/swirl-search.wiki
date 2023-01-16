@@ -27,8 +27,8 @@ Search developers can render the JSON results in any existing UI or framework, w
 # Documentation Wiki
 
 * [Quick Start](https://github.com/sidprobstein/swirl-search/wiki/1.-Quick-Start)
-* [User's Guide](https://github.com/sidprobstein/swirl-search/wiki/2.-User-Guide)
-* [Developer's Guide](https://github.com/sidprobstein/swirl-search/wiki/3.-Developer-Guide)
+* [User Guide](https://github.com/sidprobstein/swirl-search/wiki/2.-User-Guide)
+* [Developer Guide](https://github.com/sidprobstein/swirl-search/wiki/3.-Developer-Guide)
 * [Admin's Guide](https://github.com/sidprobstein/swirl-search/wiki/4.-Admin-Guide)
 
 # Support
