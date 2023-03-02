@@ -30,7 +30,7 @@ Search developers can render the JSON results in any existing UI or framework, w
 
 # Support
 
-:small_blue_diamond: [Join SWIRL SEARCH #support on Slack!](https://join.slack.com/t/swirlsearch/shared_invite/zt-1n7xophls-F4SzYecGniOFB95xI6WlAw)
+:small_blue_diamond: [Join SWIRL SEARCH #support on Slack!](https://join.slack.com/t/swirlmetasearch/shared_invite/zt-1qk7q02eo-kpqFAbiZJGOdqgYVvR1sfw)
 
 :small_blue_diamond: [Create an Issue](https://github.com/swirlai/swirl-search/issues) if something doesn't work, isn't clear, or should be documented
 
