@@ -1,22 +1,22 @@
-# What is Federated Search?
+# What is Metasearch? Is it the same as Federated Search?
 
-[Federated search](https://en.wikipedia.org/wiki/Federated_search) is a technical approach in which a search engine (or "broker") accepts a query from some user (or system), distributes the query to other search engines, waits for the responses, then returns a normalized, unified and ideally relevancy-ranked set of results.
+[Metasearch](https://en.wikipedia.org/wiki/Federated_search) is a technical approach in which a search engine (or "broker") accepts a query from some user (or system), distributes the query to other search engines, waits for the responses, then returns a normalized, unified and ideally relevancy-ranked set of results.
 
-![Federated search diagram](https://raw.githubusercontent.com/swirlai/swirl-search/main/docs/images/swirl_arch_diagram.jpg)
+![Metasearch diagram](https://raw.githubusercontent.com/swirlai/swirl-search/main/docs/images/swirl_arch_diagram.jpg)
 
-The federated approach differs from traditional [enterprise search engines](https://en.wikipedia.org/wiki/Enterprise_search) that process [copies of all the source data](https://en.wikipedia.org/wiki/Extract,_transform,_load) and [index them](https://en.wikipedia.org/wiki/Search_engine_indexing), which can be costly. 
+The metasearch approach differs from traditional [enterprise search engines](https://en.wikipedia.org/wiki/Enterprise_search) that process [copies of all the source data](https://en.wikipedia.org/wiki/Extract,_transform,_load) and [index them](https://en.wikipedia.org/wiki/Search_engine_indexing), which can be costly. 
 
-Federation leaves the data where it is and relies on each silo's own search engine to get access. This makes federated search less suited for deep navigation - across a large e-commerce or data set catalog, for example - but ideal for delivering cross-silo results with a fraction of the effort. It is also excellent for information enrichment, entity analysis (such as competitive, customer, industry or market intelligence) and integrating unstructured data for content curation, data science and machine learning applications.
+Metasearch leaves the data where it is and relies on each silo's own search engine to get access. This makes federated search less suited for deep navigation - across a large e-commerce or data set catalog, for example - but ideal for delivering cross-silo results with a fraction of the effort. It is also excellent for information enrichment, entity analysis (such as competitive, customer, industry or market intelligence) and integrating unstructured data for content curation, data science and machine learning applications.
 
-# What is SWIRL SEARCH?
+# What is Swirl Metasearch?
 
-[SWIRL SEARCH](https://github.com/swirlai/swirl-search) is the first federated search engine to be released under the Apache 2.0 license. 
+[Swirl Metasearch](https://github.com/swirlai/swirl-search) a metasearch engine released under the Apache 2.0 license. 
 
-Built on the Python/Django/RabbitMQ/Celery stack, and available as a Docker image, SWIRL includes connectors to [Elastic](https://www.elastic.co/), [Apache Solr](https://solr.apache.org/), [PostgreSQL](https://www.postgresql.org/), [SQLite3](https://www.sqlite.org/index.html) and generic HTTP/GET/JSON, plus configurations to use them with services like Google PSE, NLResearch.com, NewsData.io and more.
+Built on the Python/Django/RabbitMQ stack SWIRL includes connectors to many popular systems including search engines, databases and applications - really anything with a query API.
 
 ![SWIRL Providers](https://raw.githubusercontent.com/swirlai/swirl-search/main/docs/images/swirl_providers_focus.png)
 
-Use SWIRL's Swagger'd APIs to run searches and track their progress in real-time, then retrieve unified results re-ranked by SWIRL's built-in cosine-vector similarity based on [Spacy](https://spacy.io/), plus term and phrase boosts. 
+Use Swirl's APIs to run searches and track their progress in real-time, then retrieve unified results re-ranked by SWIRL's built-in cosine-vector similarity based on [Spacy](https://spacy.io/), plus term and phrase boosts. 
 
 ![SWIRL Results](https://raw.githubusercontent.com/swirlai/swirl-search/main/docs/images/swirl_results_focus.png)
 
