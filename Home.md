@@ -2,7 +2,7 @@
 
 [Metasearch](https://en.wikipedia.org/wiki/Federated_search) is a technical approach in which a search engine (or "broker") accepts a query from some user (or system), distributes the query to other search engines, waits for the responses, then returns a normalized, unified and ideally relevancy-ranked set of results.
 
-![Metasearch diagram](https://raw.githubusercontent.com/swirlai/swirl-search/main/docs/images/swirl_arch_diagram.jpg)
+![Metasearch diagram](images/swirl_arch_diagram.jpg)
 
 The metasearch approach differs from traditional [enterprise search engines](https://en.wikipedia.org/wiki/Enterprise_search) that process [copies of all the source data](https://en.wikipedia.org/wiki/Extract,_transform,_load) and [index them](https://en.wikipedia.org/wiki/Search_engine_indexing), which can be costly. 
 
