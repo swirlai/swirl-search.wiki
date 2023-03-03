@@ -14,11 +14,11 @@ Metasearch leaves the data where it is and relies on each silo's own search engi
 
 Built on the Python/Django/RabbitMQ stack SWIRL includes connectors to many popular systems including search engines, databases and applications - really anything with a query API.
 
-![SWIRL Providers](https://raw.githubusercontent.com/swirlai/swirl-search/main/docs/images/swirl_providers_focus.png)
+![SWIRL Providers](images/swirl_providers_focus.png)
 
 Use Swirl's APIs to run searches and track their progress in real-time, then retrieve unified results re-ranked by SWIRL's built-in cosine-vector similarity based on [Spacy](https://spacy.io/), plus term and phrase boosts. 
 
-![SWIRL Results](https://raw.githubusercontent.com/swirlai/swirl-search/main/docs/images/swirl_results_focus.png)
+![SWIRL Results](images/swirl_results_focus.png)
 
 SWIRL provides a `swirl_score` and `swirl_rank` for each item, as well as the original source's ranking, so users can see instantly what was most relevant across all sources. 
 
