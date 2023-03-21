@@ -10,9 +10,9 @@ Metasearch leaves the data where it is and relies on each silo's own search engi
 
 # What is Swirl Metasearch?
 
-[Swirl Metasearch](https://github.com/swirlai/swirl-search) a metasearch engine released under the Apache 2.0 license. 
+[Swirl Metasearch](https://github.com/swirlai/swirl-search) is a metasearch engine built on the Python/Django/RabbitMQ stack and released under the Apache 2.0 license in 2022.
 
-Built on the Python/Django/RabbitMQ stack SWIRL includes connectors to many popular systems including search engines, databases and applications - really anything with a query API.
+ SWIRL includes connectors to many popular systems including search engines, databases and applications - anything with a query API.
 
 ![SWIRL Providers](images/swirl_providers_focus.png)
 
