@@ -4,9 +4,9 @@
 
 ![Metasearch diagram](images/swirl_arch_diagram.jpg)
 
-The metasearch approach differs from traditional [enterprise search engines](https://en.wikipedia.org/wiki/Enterprise_search) that process [copies of all the source data](https://en.wikipedia.org/wiki/Extract,_transform,_load) and [indexes it](https://en.wikipedia.org/wiki/Search_engine_indexing), which can be costly and time-consuming. 
+The metasearch approach differs from traditional [enterprise search engines](https://en.wikipedia.org/wiki/Enterprise_search) that process [copies of all the source data](https://en.wikipedia.org/wiki/Extract,_transform,_load) and [index it](https://en.wikipedia.org/wiki/Search_engine_indexing), which can be costly and time-consuming. 
 
-Metasearch leaves the source data in-place and relies on each silo's own search engine to get access. This makes federated search less suited for deep navigation - across a large e-commerce or data set catalog, for example - but ideal for delivering cross-silo results with a fraction of the effort. It is also excellent for information enrichment, entity analysis (such as competitive, customer, industry or market intelligence) and integrating unstructured data for content curation, data science and machine learning applications.
+Metasearch leaves the source data in place and relies on each source's own search engine to get access. This makes federated search less suited for deep navigation - across a large e-commerce or data set catalog, for example - but ideal for delivering cross-silo results with a fraction of the effort. It is also excellent for information enrichment, entity analysis (such as competitive, customer, industry or market intelligence) and integrating unstructured data for content curation, data science and machine learning applications.
 
 # What is Swirl Metasearch?
 
@@ -16,17 +16,17 @@ Metasearch leaves the source data in-place and relies on each silo's own search 
 
 ![Swirl Providers](images/swirl_providers_focus.png)
 
-Use Swirl's APIs to run searches and track their progress in real-time, then retrieve unified results re-ranked by Swirl's built-in cosine-vector similarity model based on [Spacy](https://spacy.io/), plus term and phrase boosts.
+Use Swirl's APIs to run searches and track their progress in real-time, then retrieve unified results re-ranked by Swirl's built-in cosine-vector similarity model based on [spaCy](https://spacy.io/), plus term and phrase boosts.
 
 ![Swirl Results](images/swirl_results_focus.png)
 
 Swirl provides a `swirl_score` and `swirl_rank` for each item, as well as the original source's ranking, so users can see instantly what was most relevant across all sources. 
 
-Search developers can render the JSON results in any existing UI or framework without having to normalize the field names. Data scientists and engineers, search managers, analysts and implementers who have worked with Elastic or Solr will find it easy to add results from any source with a typical search API to their existing search infrastructure. 
+Search developers can render Swirl's JSON results in any existing UI or framework without having to normalize the field names. Data scientists and engineers, search managers, analysts and implementers who have worked with Elastic or Solr will find it easy to add results from any source with a typical search API to their existing search infrastructure. 
 
 # Documentation Wiki
 
-:small_blue_diamond: [Quick Start](https://github.com/swirlai/swirl-search/wiki/1.-Quick-Start) :small_blue_diamond: [User Guide](https://github.com/swirlai/swirl-search/wiki/2.-User-Guide) :small_blue_diamond: [Developer Guide](https://github.com/swirlai/swirl-search/wiki/5.-Developer-Guide) :small_blue_diamond: [Admin Guide](https://github.com/swirlai/swirl-search/wiki/3.-Admin-Guide) :small_blue_diamond: [M365 Guide](https://github.com/swirlai/swirl-search/wiki/4.-M365-Guide)
+:small_blue_diamond: [Quick Start](1.-Quick-Start) :small_blue_diamond: [User Guide](2.-User-Guide) :small_blue_diamond: [Admin Guide](3.-Admin-Guide) :small_blue_diamond: [M365 Guide](4.-M365-Guide) :small_blue_diamond: [Developer Guide](5.-Developer-Guide) :small_blue_diamond: [Develper Reference](6.-Developer-Reference.md)
 
 # Support
 
