@@ -4,35 +4,35 @@
 
 ![Metasearch diagram](images/swirl_arch_diagram.jpg)
 
-The metasearch approach differs from traditional [enterprise search engines](https://en.wikipedia.org/wiki/Enterprise_search) that process [copies of all the source data](https://en.wikipedia.org/wiki/Extract,_transform,_load) and [index them](https://en.wikipedia.org/wiki/Search_engine_indexing), which can be costly. 
+The metasearch approach differs from traditional [enterprise search engines](https://en.wikipedia.org/wiki/Enterprise_search) that process [copies of all the source data](https://en.wikipedia.org/wiki/Extract,_transform,_load) and [indexes it](https://en.wikipedia.org/wiki/Search_engine_indexing), which can be costly and time-consuming. 
 
-Metasearch leaves the data where it is and relies on each silo's own search engine to get access. This makes federated search less suited for deep navigation - across a large e-commerce or data set catalog, for example - but ideal for delivering cross-silo results with a fraction of the effort. It is also excellent for information enrichment, entity analysis (such as competitive, customer, industry or market intelligence) and integrating unstructured data for content curation, data science and machine learning applications.
+Metasearch leaves the source data in-place and relies on each silo's own search engine to get access. This makes federated search less suited for deep navigation - across a large e-commerce or data set catalog, for example - but ideal for delivering cross-silo results with a fraction of the effort. It is also excellent for information enrichment, entity analysis (such as competitive, customer, industry or market intelligence) and integrating unstructured data for content curation, data science and machine learning applications.
 
 # What is Swirl Metasearch?
 
 [Swirl Metasearch](https://github.com/swirlai/swirl-search) is a metasearch engine built on the Python/Django/RabbitMQ stack and released under the Apache 2.0 license in 2022.
 
- SWIRL includes connectors to many popular systems including search engines, databases and applications - anything with a query API.
+ Swirl includes connectors to many popular systems including search engines, databases and other enterprise cloud services - anything with a query API.
 
-![SWIRL Providers](images/swirl_providers_focus.png)
+![Swirl Providers](images/swirl_providers_focus.png)
 
-Use Swirl's APIs to run searches and track their progress in real-time, then retrieve unified results re-ranked by SWIRL's built-in cosine-vector similarity based on [Spacy](https://spacy.io/), plus term and phrase boosts. 
+Use Swirl's APIs to run searches and track their progress in real-time, then retrieve unified results re-ranked by Swirl's built-in cosine-vector similarity model based on [Spacy](https://spacy.io/), plus term and phrase boosts.
 
-![SWIRL Results](images/swirl_results_focus.png)
+![Swirl Results](images/swirl_results_focus.png)
 
-SWIRL provides a `swirl_score` and `swirl_rank` for each item, as well as the original source's ranking, so users can see instantly what was most relevant across all sources. 
+Swirl provides a `swirl_score` and `swirl_rank` for each item, as well as the original source's ranking, so users can see instantly what was most relevant across all sources. 
 
-Search developers can render the JSON results in any existing UI or framework, without having to normalize the field names. Data scientists and engineers, search managers, analysts and implementers who have worked with Elastic or Solr will find it easy to add results from any source with a typical search API to their existing search infrastructure. 
+Search developers can render the JSON results in any existing UI or framework without having to normalize the field names. Data scientists and engineers, search managers, analysts and implementers who have worked with Elastic or Solr will find it easy to add results from any source with a typical search API to their existing search infrastructure. 
 
 # Documentation Wiki
 
-:small_blue_diamond: [Quick Start](https://github.com/swirlai/swirl-search/wiki/1.-Quick-Start) :small_blue_diamond: [User Guide](https://github.com/swirlai/swirl-search/wiki/2.-User-Guide) :small_blue_diamond: [Developer Guide](https://github.com/swirlai/swirl-search/wiki/3.-Developer-Guide) :small_blue_diamond: [Admin Guide](https://github.com/swirlai/swirl-search/wiki/4.-Admin-Guide)
+:small_blue_diamond: [Quick Start](https://github.com/swirlai/swirl-search/wiki/1.-Quick-Start) :small_blue_diamond: [User Guide](https://github.com/swirlai/swirl-search/wiki/2.-User-Guide) :small_blue_diamond: [Developer Guide](https://github.com/swirlai/swirl-search/wiki/3.-Developer-Guide) :small_blue_diamond: [Admin Guide](https://github.com/swirlai/swirl-search/wiki/4.-Admin-Guide) :small_blue_diamond: [M365 Guide](https://github.com/swirlai/swirl-search/wiki/5.-M365-Guide)
 
 # Support
 
-:small_blue_diamond: [Join SWIRL SEARCH #support on Slack!](https://join.slack.com/t/swirlmetasearch/shared_invite/zt-1qk7q02eo-kpqFAbiZJGOdqgYVvR1sfw)
+:small_blue_diamond: [Join the Swirl Metasearch Community on Slack!](https://join.slack.com/t/swirlmetasearch/shared_invite/zt-1qk7q02eo-kpqFAbiZJGOdqgYVvR1sfw)
 
-:small_blue_diamond: [Create an Issue](https://github.com/swirlai/swirl-search/issues) if something doesn't work, isn't clear, or should be documented
+:small_blue_diamond: [Create a GitHub Issue](https://github.com/swirlai/swirl-search/issues) if something doesn't work, isn't clear, or should be documented
 
 :small_blue_diamond: Email: [support@swirl.today](mailto:support@swirl.today) with issues, requests, questions, etc. - we'd love to hear from you!
 <br/>
