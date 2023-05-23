@@ -26,7 +26,7 @@ Search developers can render the JSON results in any existing UI or framework wi
 
 # Documentation Wiki
 
-:small_blue_diamond: [Quick Start](https://github.com/swirlai/swirl-search/wiki/1.-Quick-Start) :small_blue_diamond: [User Guide](https://github.com/swirlai/swirl-search/wiki/2.-User-Guide) :small_blue_diamond: [Developer Guide](https://github.com/swirlai/swirl-search/wiki/3.-Developer-Guide) :small_blue_diamond: [Admin Guide](https://github.com/swirlai/swirl-search/wiki/4.-Admin-Guide) :small_blue_diamond: [M365 Guide](https://github.com/swirlai/swirl-search/wiki/5.-M365-Guide)
+:small_blue_diamond: [Quick Start](https://github.com/swirlai/swirl-search/wiki/1.-Quick-Start) :small_blue_diamond: [User Guide](https://github.com/swirlai/swirl-search/wiki/2.-User-Guide) :small_blue_diamond: [Developer Guide](https://github.com/swirlai/swirl-search/wiki/5.-Developer-Guide) :small_blue_diamond: [Admin Guide](https://github.com/swirlai/swirl-search/wiki/3.-Admin-Guide) :small_blue_diamond: [M365 Guide](https://github.com/swirlai/swirl-search/wiki/4.-M365-Guide)
 
 # Support
 
