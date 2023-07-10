@@ -14,13 +14,30 @@ Metasearch leaves the source data in place and relies on each source's own searc
 
  Swirl includes connectors to many popular systems including search engines, databases and other enterprise cloud services - anything with a query API.
 
-![Swirl Providers](images/swirl_providers_focus.png)
+![Swirl Sources](images/swirl_source_no_m365-galaxy_dark.png)
 
 Use Swirl's APIs to run searches and track their progress in real-time, then retrieve unified results re-ranked by Swirl's built-in cosine-vector similarity model based on [spaCy](https://spacy.io/), plus term and phrase boosts.
 
-![Swirl Results](images/swirl_results_focus.png)
+![Swirl Results](images/swirl_results_no_m365-galaxy_dark.png)
 
 Swirl provides a `swirl_score` and `swirl_rank` for each item, as well as the original source's ranking, so users can see instantly what was most relevant across all sources. 
+```
+ "results": [
+        {
+            "swirl_rank": 1,
+            "swirl_score": 1020.4933333333332,
+            "searchprovider": "Enterprise Search Engines - Google PSE",
+            "searchprovider_rank": 1,
+            "title": "Swirl <em>Metasearch</em>: Home",
+            "url": "https://swirl.today/",
+            "body": "Swirl <em>Metasearch</em> connects data silos, returns AI-ranked results to a single experience and simplifies search deployments for applications.",
+            "date_published": "unknown",
+            "date_published_display": "",
+            "date_retrieved": "2023-07-10 17:19:00.331417",
+            "author": "swirl.today",
+           ...
+            },
+```
 
 Search developers can render Swirl's JSON results in any existing UI or framework without having to normalize the field names. Data scientists and engineers, search managers, analysts and implementers who have worked with Elastic or Solr will find it easy to add results from any source with a typical search API to their existing search infrastructure. 
 
