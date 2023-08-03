@@ -10,7 +10,7 @@ Metasearch leaves the source data in place and relies on each source's own searc
 
 # What is Swirl Metasearch?
 
-[Swirl Metasearch](https://github.com/swirlai/swirl-search) is a metasearch engine built on the Python/Django/RabbitMQ stack and released under the Apache 2.0 license in 2022.
+[Swirl Metasearch](https://github.com/swirlai/swirl-search) is a metasearch engine built on the Python/Django stack and released under the Apache 2.0 license in 2022.
 
  Swirl includes connectors to many popular systems including search engines, databases and other enterprise cloud services - anything with a query API.
 
@@ -41,7 +41,7 @@ Swirl provides a `swirl_score` and `swirl_rank` for each item, as well as the or
 
 Search developers can render Swirl's JSON results in any existing UI or framework without having to normalize the field names. Data scientists and engineers, search managers, analysts and implementers who have worked with Elastic or Solr will find it easy to add results from any source with a typical search API to their existing search infrastructure. 
 
-# Documentation Wiki
+# Documentation
 
 :small_blue_diamond: [Quick Start](1.-Quick-Start) :small_blue_diamond: [User Guide](2.-User-Guide) :small_blue_diamond: [Admin Guide](3.-Admin-Guide) :small_blue_diamond: [M365 Guide](4.-M365-Guide) :small_blue_diamond: [Developer Guide](5.-Developer-Guide) :small_blue_diamond: [Developer Reference](6.-Developer-Reference)
 
